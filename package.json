@@ -1,0 +1,14 @@
+{
+  "name": "dayframe",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend/frontend-app"
+  ],
+  "scripts": {
+    "start": "concurrently --kill-others --names api,web \"npm run dev -w dayframe-api\" \"npm start -w frontend-app\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

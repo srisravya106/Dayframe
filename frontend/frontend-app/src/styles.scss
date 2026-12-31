@@ -1,0 +1,63 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((color: mat.$azure-palette, typography: system-ui, density: 0));
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #f3f6fb;
+  color: #14213a;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.shell-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding: 1rem max(1rem, (100vw - 72rem) / 2);
+  background: #fff;
+  border-bottom: 1px solid #dfe6f2;
+
+  nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+  a { color: #29405e; text-decoration: none; padding: .4rem .7rem; border-radius: .5rem; }
+  .brand { padding-inline: 0; font-weight: 750; color: #14213a; }
+  .current { background: #e5efff; color: #12448f; }
+}
+
+.shell-main { max-width: 72rem; margin: auto; padding: clamp(1rem, 3vw, 2rem); }
+.panel { background: white; border: 1px solid #dfe6f2; border-radius: 1rem; padding: 1.25rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.task-card__heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.task-card__heading h3 { margin-block: 0; }
+.task-card--completed h3 { color: #64748b; text-decoration: line-through; }
+.task-completion {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding: .35rem .75rem;
+  border: 1px solid #9ab6de;
+  border-radius: .65rem;
+  background: #edf4ff;
+  color: #173c70;
+  font-weight: 650;
+  cursor: pointer;
+}
+.task-completion--done { border-color: #9dc9aa; background: #edf8f0; color: #17613a; }
+.task-completion input { width: 1.15rem; height: 1.15rem; accent-color: #17613a; }
+.task-completion input:focus-visible { outline: 2px solid #12448f; outline-offset: 2px; }
+.task-completion input:disabled { cursor: wait; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.error, .success {
+  border: 1px solid;
+  border-radius: .5rem;
+  padding: .65rem .85rem;
+}
+.error { color: #a12023; background: #fff0f0; border-color: #efc3c3; }
+.success { color: #17613a; background: #edf8f0; border-color: #b7dfc4; }
+h1, h2, h3 { line-height: 1.2; }
+mat-form-field { width: 100%; }

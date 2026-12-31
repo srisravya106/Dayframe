@@ -1,0 +1,10 @@
+node_modules/
+dist/
+/backend/data/
+/backend/.env
+.angular/
+out-tsc/
+coverage/
+npm-debug.log*
+.DS_Store
+Thumbs.db
